@@ -3,6 +3,14 @@
 
 event_inherited()
 
+if (set_stats = true)
+{
+	set_stats = false
+	
+	set_stats_again()
+	hp = max_hp
+}
+
 var right = keyboard_check(ord("D"))
 var left = keyboard_check(ord("A"))
 var top = keyboard_check(ord("W"))

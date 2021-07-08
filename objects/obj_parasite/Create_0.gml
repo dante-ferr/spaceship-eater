@@ -3,32 +3,31 @@
 
 event_inherited()
 
-spd_start = 1
-spd = spd_start
+set_stats = true
 
-max_hp_start = 100
-max_hp = max_hp_start
-hp = max_hp
+spd_start = 0
+max_hp_start = 0
+eat_time_start = 0
+eat_damage_start = 0
+shot_damage_start = 0
+assistant_shot_damage_start = 0
+explosive_virus_damage_start = 0
+flesh_bomb_damage_start = 0
+gas_damage_start = 0
 
-eat_time_start = 40
-eat_time = eat_time_start
-eat_damage_start = 22
-eat_damage = eat_damage_start
-
-shot_damage_start = 50
-shot_damage = shot_damage_start
-
-assistant_shot_damage_start = 25
-assistant_shot_damage = assistant_shot_damage_start
-
-explosive_virus_damage_start = 17
-explosive_virus_damage = explosive_virus_damage_start
-
-flesh_bomb_damage_start = 75
-flesh_bomb_damage = flesh_bomb_damage_start
-
-gas_damage_start = 50
-gas_damage = gas_damage_start
+function set_stats_again() {
+	ini_open("savedata.ini")
+	spd = ini_read_real("player", "spd", spd_start)
+	max_hp = ini_read_real("player", "max_hp", max_hp_start)
+	eat_time = ini_read_real("player", "eat_time", eat_time_start)
+	eat_damage = ini_read_real("player", "eat_damage", eat_damage_start)
+	shot_damage = ini_read_real("player", "shot_damage", shot_damage_start)
+	assistant_shot_damage = ini_read_real("player", "assistant_shot_damage", assistant_shot_damage_start)
+	explosive_virus_damage = ini_read_real("player", "explosive_virus_damage", explosive_virus_damage_start)
+	flesh_bomb_damage = ini_read_real("player", "flesh_bomb_damage", flesh_bomb_damage_start)
+	gas_damage = ini_read_real("player", "gas_damage", gas_damage_start)
+	ini_close()
+}
 
 angle = 0
 collision = true
