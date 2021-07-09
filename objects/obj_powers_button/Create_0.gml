@@ -7,5 +7,13 @@ image_yscale = 0
 
 show_description = false
 
-general_alpha = 1
 powers_sep = 0
+description_board_height = 0
+text_alpha = 1
+
+dna_b = noone
+
+goal_x = x
+goal_y = y
+
+sm = true

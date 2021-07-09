@@ -26,7 +26,7 @@
   "overriddenProperties": [],
   "parent": {
     "name": "Explosions and Steams",
-    "path": "folders/Objects/Entities/Explosions and Steams.yy",
+    "path": "folders/Objects/Explosions and Steams.yy",
   },
   "resourceVersion": "1.0",
   "name": "obj_ex_steam_dad",

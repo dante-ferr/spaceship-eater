@@ -17,15 +17,15 @@ gas_damage_start = 0
 
 function set_stats_again() {
 	ini_open("savedata.ini")
-	spd = ini_read_real("player", "spd", spd_start)
-	max_hp = ini_read_real("player", "max_hp", max_hp_start)
-	eat_time = ini_read_real("player", "eat_time", eat_time_start)
-	eat_damage = ini_read_real("player", "eat_damage", eat_damage_start)
-	shot_damage = ini_read_real("player", "shot_damage", shot_damage_start)
-	assistant_shot_damage = ini_read_real("player", "assistant_shot_damage", assistant_shot_damage_start)
-	explosive_virus_damage = ini_read_real("player", "explosive_virus_damage", explosive_virus_damage_start)
-	flesh_bomb_damage = ini_read_real("player", "flesh_bomb_damage", flesh_bomb_damage_start)
-	gas_damage = ini_read_real("player", "gas_damage", gas_damage_start)
+	spd = ini_read_real("stats", "spd", spd_start)
+	max_hp = ini_read_real("stats", "max_hp", max_hp_start)
+	eat_time = ini_read_real("stats", "eat_time", eat_time_start)
+	eat_damage = ini_read_real("stats", "eat_damage", eat_damage_start)
+	shot_damage = ini_read_real("stats", "shot_damage", shot_damage_start)
+	assistant_shot_damage = ini_read_real("stats", "assistant_shot_damage", assistant_shot_damage_start)
+	explosive_virus_damage = ini_read_real("stats", "explosive_virus_damage", explosive_virus_damage_start)
+	flesh_bomb_damage = ini_read_real("stats", "flesh_bomb_damage", flesh_bomb_damage_start)
+	gas_damage = ini_read_real("stats", "gas_damage", gas_damage_start)
 	ini_close()
 }
 

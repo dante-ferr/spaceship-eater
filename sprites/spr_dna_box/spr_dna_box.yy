@@ -10,7 +10,7 @@
   "bbox_left": 0,
   "bbox_right": 32,
   "bbox_top": 0,
-  "bbox_bottom": 31,
+  "bbox_bottom": 28,
   "HTile": false,
   "VTile": false,
   "For3D": false,
@@ -36,33 +36,6 @@
     {"compositeImage":{"FrameId":{"name":"572278c7-7f89-4419-b59b-b9f0f679afec","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
         {"FrameId":{"name":"572278c7-7f89-4419-b59b-b9f0f679afec","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
       ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"572278c7-7f89-4419-b59b-b9f0f679afec","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"3625689c-133d-43b1-9c19-6ef2d52db877","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"3625689c-133d-43b1-9c19-6ef2d52db877","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"3625689c-133d-43b1-9c19-6ef2d52db877","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"a44f1a7c-7b81-4af8-be89-7fd0446a9eca","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"a44f1a7c-7b81-4af8-be89-7fd0446a9eca","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"a44f1a7c-7b81-4af8-be89-7fd0446a9eca","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"b4a08e8d-6fa7-47c8-aed0-9912153adb38","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"b4a08e8d-6fa7-47c8-aed0-9912153adb38","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"b4a08e8d-6fa7-47c8-aed0-9912153adb38","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"1bbefbc0-572c-4b1b-9573-ac7b4849afcb","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"1bbefbc0-572c-4b1b-9573-ac7b4849afcb","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"1bbefbc0-572c-4b1b-9573-ac7b4849afcb","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"65f9cd78-a354-46cc-b0cf-a5deb43faca6","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"65f9cd78-a354-46cc-b0cf-a5deb43faca6","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"65f9cd78-a354-46cc-b0cf-a5deb43faca6","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"70e9aff9-3d62-4beb-98ae-1b16241ba58a","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"70e9aff9-3d62-4beb-98ae-1b16241ba58a","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"70e9aff9-3d62-4beb-98ae-1b16241ba58a","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"714ddf76-997c-48d9-9a28-632dbe78efd5","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"714ddf76-997c-48d9-9a28-632dbe78efd5","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"714ddf76-997c-48d9-9a28-632dbe78efd5","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"ffa2c58b-65fa-4396-9b64-09eb60864f9b","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"ffa2c58b-65fa-4396-9b64-09eb60864f9b","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"ffa2c58b-65fa-4396-9b64-09eb60864f9b","tags":[],"resourceType":"GMSpriteFrame",},
-    {"compositeImage":{"FrameId":{"name":"ae1bcaec-992e-4131-9312-21f80909e491","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"ae1bcaec-992e-4131-9312-21f80909e491","path":"sprites/spr_dna_box/spr_dna_box.yy",},"LayerId":{"name":"1594936d-f5a5-4678-b1f9-e509970c23f7","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","name":"ae1bcaec-992e-4131-9312-21f80909e491","tags":[],"resourceType":"GMSpriteFrame",},
   ],
   "sequence": {
     "spriteId": {"name":"spr_dna_box","path":"sprites/spr_dna_box/spr_dna_box.yy",},
@@ -72,7 +45,7 @@
     "playbackSpeedType": 0,
     "autoRecord": true,
     "volume": 1.0,
-    "length": 13.0,
+    "length": 4.0,
     "events": {"Keyframes":[],"resourceVersion":"1.0","resourceType":"KeyframeStore<MessageEventKeyframe>",},
     "moments": {"Keyframes":[],"resourceVersion":"1.0","resourceType":"KeyframeStore<MomentsEventKeyframe>",},
     "tracks": [
@@ -81,15 +54,6 @@
             {"id":"e91c950d-8cbe-4d08-b97e-bb8ecc63f8ec","Key":1.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"3985e39e-8f07-4dd2-83dd-7f3f7060fac0","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
             {"id":"92d09d85-6f67-440d-896f-736cecb0fc83","Key":2.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"d343635b-70ff-4c12-81ef-66561ca991ea","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
             {"id":"73848a24-d3ee-4274-8117-5338c04d7baf","Key":3.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"572278c7-7f89-4419-b59b-b9f0f679afec","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"862858e8-e209-4af1-85e6-baf4ba47be54","Key":4.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"3625689c-133d-43b1-9c19-6ef2d52db877","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"21e7a19f-a780-4d15-b03d-d18f4f49df9f","Key":5.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"a44f1a7c-7b81-4af8-be89-7fd0446a9eca","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"e6a9ebf3-a69b-478c-b3de-0bea301a2550","Key":6.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"b4a08e8d-6fa7-47c8-aed0-9912153adb38","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"8ab8f7f1-76d6-4cd6-b202-4f4c8bbdeb45","Key":7.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"1bbefbc0-572c-4b1b-9573-ac7b4849afcb","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"744a6077-e3bb-440b-99ba-2b4d29d0d7aa","Key":8.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"65f9cd78-a354-46cc-b0cf-a5deb43faca6","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"c6337d9a-8946-4402-9ab6-12898c5f5ca7","Key":9.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"70e9aff9-3d62-4beb-98ae-1b16241ba58a","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"9244282d-1514-494b-8bd1-ec8b307d93b9","Key":10.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"714ddf76-997c-48d9-9a28-632dbe78efd5","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"ebeaeba5-955e-4d7f-84c6-e10a9f8cd830","Key":11.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"ffa2c58b-65fa-4396-9b64-09eb60864f9b","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
-            {"id":"d5a743b8-f9e9-4596-9502-94e09b3fb6a3","Key":12.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"ae1bcaec-992e-4131-9312-21f80909e491","path":"sprites/spr_dna_box/spr_dna_box.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
           ],"resourceVersion":"1.0","resourceType":"KeyframeStore<SpriteFrameKeyframe>",},"trackColour":0,"inheritsTrackColour":true,"builtinName":0,"traits":0,"interpolation":1,"tracks":[],"events":[],"modifiers":[],"isCreationTrack":false,"resourceVersion":"1.0","tags":[],"resourceType":"GMSpriteFramesTrack",},
     ],
     "visibleRange": null,

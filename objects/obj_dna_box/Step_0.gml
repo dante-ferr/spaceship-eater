@@ -1,25 +1,57 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-if (position_meeting(x, y, obj_parasite))
+if (position_meeting(x, y, obj_parasite) && going_to_goal = false && global.show_powers_menu = false)
 {
 	going_to_goal = true
 }
 
 if (going_to_goal = true)
 {
-	global.general_vspd = lerp(global.general_vspd, 0, .22)
+	global.general_vspd = 0
 	
-	x = lerp(x, room_width / 2, .2)
-	y = lerp(y, room_height / 2, .2)
+	x = lerp(x, goal_x, .05)
+	y = lerp(y, goal_y, .05)
+	
+	image_speed += .01
+	
+	if (abs(x - goal_x) < 2 && abs(y - goal_y) < 2)
+	{
+		var my_powers_size = array_length(global.available_powers)
+		for (var i = 0; i < my_powers_size; i ++)
+		{
+			var len = 30
+			var dir = 360 / my_powers_size * i
+			var xx = x + lengthdir_x(len, dir)
+			var yy = y + lengthdir_y(len, dir)
+			var pb = instance_create_layer(x, y, layer, obj_powers_button)
+			pb.image_index = global.available_powers[i]
+			pb.goal_x = xx
+			pb.goal_y = yy
+			pb.dna_b = self
+		}
+		
+		instance_create_depth(x, y, depth + global.explosion_depth, obj_dna_box_explosion)
+		image_alpha = 0
+		
+		//show_message("")
+		going_to_goal = false
+		global.show_powers_menu = true
+	}
 }
 
-if (abs(x - goal_x) < 2 && abs(y - goal_y))
+//show_message(pm_y_goal)
+if (abs(pm_y - pm_y_goal) < 3 && set_alarm_0 = true)
 {
-	global.show_powers_menu = true
-}
-
-if (abs(pm_y - room_border_sep) < 3)
-{
+	set_alarm_0 = false
 	alarm[0] = alarm_0_time
 }
+
+if (keyboard_check_pressed(vk_escape))
+{
+	global.general_vspd = global.general_vspd_start
+	global.show_powers_menu = false
+	instance_destroy()
+}
+
+y += global.general_vspd
