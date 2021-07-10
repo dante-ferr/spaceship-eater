@@ -3,6 +3,11 @@
 
 event_inherited()
 
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0
+
 set_stats = true
 
 spd_start = 0
@@ -30,6 +35,9 @@ function set_stats_again() {
 	ini_close()
 }*/
 
+explosive_virus_alpha = .4
+explosive_virus_scale = 1.5
+
 shot_spd = 3
 
 angle = 0
@@ -55,6 +63,9 @@ tentacle_return_spd = -7
 target_enemy = noone
 
 create_assistant = true
+
+timer_create_gas_max = 29
+timer_create_gas = timer_create_gas_max
 
 timer_shot_max = 40
 timer_shot = timer_shot_max

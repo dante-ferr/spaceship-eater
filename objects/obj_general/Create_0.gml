@@ -29,11 +29,18 @@ global.attack_stop_y = 20
 
 bg_obj_frames = [0, 0]
 
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0
+
 //Coins and dna
 global.first_dna_box = true
 global.dna_price_start = 100
 global.dna_price = global.dna_price_start
 global.dna_price_growing = global.dna_price_start / 5
+global.dna_box_qtt = 6
+next_dna = 0
 
 global.crystals = 300
 global.stars = 0
@@ -102,7 +109,7 @@ for (var i = 0; i < global.powers_qtt; i ++)
 	
 	ini_open("savedata.ini")
 	global.powers[# i, 2] = 6//ini_read_real("powers", "power" + string(i) + "level", 1)
-	global.powers[# i, 3] = true//false
+	global.powers[# i, 3] = false
 	global.powers[# i, 6] = ini_read_real("powers", "power" + string(i) + "price", global.power_start_price)
 	ini_close()
 }
@@ -114,10 +121,10 @@ pr.spd_start = 1
 pr.max_hp_start = 100
 pr.hp = pr.max_hp_start
 pr.eat_time_start = 40
-pr.eat_damage_start = 22
+pr.eat_damage_start = 28
 pr.shot_damage_start = 70
 pr.assistant_shot_damage_start = 30
-pr.explosive_virus_damage_start = 10
+pr.explosive_virus_damage_start = 20
 pr.flesh_bomb_damage_start = 100
 pr.gas_damage_start = 10
 
@@ -153,70 +160,32 @@ var pow = 7
 global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
 global.powers[# pow, 5] = pr.gas_damage_start / global.level_qtt
 
+//Timeline
+tl_div = 60
+run_duration_start = 9 * 60
+run_duration = 2 * 60
+timeline_index = tl_run
+timeline_running = true
+timeline_position = 0
+
+//Spawning
+spawn_objects_qtt = 8
+global.spawn_objects = ds_grid_create(spawn_objects_qtt, 2)
 /*
-function eat_power() {
-	with (obj_parasite)
-	{
-		eat_time += global.power_upgrade_improvement[# 0, 2]
-		eat_damage += global.power_upgrade_improvement[# 0, 3]
-	}
-	global.powers[# 0, 3] = true
-}
+	Object name
+	Spawn chance
+*/
 
-function shot_power() {
-	with (obj_parasite)
-	{
-		shot_damage += global.power_upgrade_improvement[# 1, 2]
-	}
-	
-	global.powers[# 1, 3] = true
-}
+global.spawn_objects[# 0, 0] = obj_small_spaceship
+global.spawn_objects[# 1, 0] = obj_resistant_spaceship
+global.spawn_objects[# 2, 0] = obj_space_mine
+global.spawn_objects[# 3, 0] = obj_small_asteroid
+global.spawn_objects[# 4, 0] = obj_fast_spaceship
+global.spawn_objects[# 5, 0] = obj_turret
+global.spawn_objects[# 6, 0] = obj_bomb_spaceship
+global.spawn_objects[# 7, 0] = obj_laser_launcher
 
-function body_shield_power() {
-	with (obj_parasite)
-	{
-		max_hp += global.power_upgrade_improvement[# 2, 2]
-	}
-	global.powers[# 2, 3] = true
-}
-
-function hustle_power() {
-	with (obj_parasite)
-	{
-		spd_start += global.power_upgrade_improvement[# 3, 2]
-	}
-	global.powers[# 3, 3] = true
-}
-
-function assistant_power() {
-	with (obj_parasite)
-	{
-		assistant_shot_damage += global.power_upgrade_improvement[# 4, 2]
-	}
-	
-	global.powers[# 4, 3] = true
-}
-
-function explosive_virus_power() {
-	with (obj_parasite)
-	{
-		explosive_virus_damage += global.power_upgrade_improvement[# 5, 2]
-	}
-	global.powers[# 5, 3] = true
-}
-
-function flesh_bomb_power() {
-	with (obj_parasite)
-	{
-		flesh_bomb_damage += global.power_upgrade_improvement[# 6, 2]
-	}
-	global.powers[# 6, 3] = true
-}
-
-function acid_power() {
-	with (obj_parasite)
-	{
-		gas_damage += global.power_upgrade_improvement[# 7, 2]
-	}
-	global.powers[# 7, 3] = true
+for (var i = 0; i < spawn_objects_qtt; i ++)
+{
+	global.spawn_objects[# i, 1] = 0
 }

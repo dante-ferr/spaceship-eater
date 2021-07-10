@@ -17,6 +17,16 @@ function damage_to_enemy(damage, enemy_immunity){
 		{
 			global.crystals += enemy.drop
 			global.stars += enemy.drop
+			
+			if (global.powers[# 5, 3] = true)
+			{
+				var paras = obj_parasite
+				var explo = instance_create_depth(enemy.x, enemy.y, enemy.depth + global.explosion_depth, obj_parasite_bomb_explosion)
+				explo.damage = paras.explosive_virus_damage
+				explo.image_alpha = paras.explosive_virus_alpha
+				explo.image_xscale = paras.explosive_virus_scale
+				explo.image_yscale = paras.explosive_virus_scale
+			}
 		}
 		
 		if (pers_after_attack = false) instance_destroy()

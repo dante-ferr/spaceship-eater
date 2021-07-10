@@ -1,0 +1,1 @@
+global.spawn_objects[# 0, 1] = .2 //Small spaceship

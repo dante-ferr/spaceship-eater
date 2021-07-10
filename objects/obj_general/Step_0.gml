@@ -77,11 +77,7 @@ if (global.current_zone = "Asteroids" || global.current_zone = "Spaceships")
 		var max_div = 3
 		var spawn_list = ds_list_create()
 		
-		var spr = spr_bg_objects
-		var sep_right = sprite_get_width(spr) - sprite_get_xoffset(spr)
-		var sep_left = sprite_get_xoffset(spr)
-		var sep_top = sprite_get_yoffset(spr)
-		var sep_bottom = sprite_get_height(spr) - sprite_get_yoffset(spr)
+		sprite_sep(spr_bg_objects)
 		
 		var yy = room_height + sep_top
 		for (var i = 0; i < room_width / max_div; i ++)
@@ -121,3 +117,52 @@ if (global.current_zone = "Asteroids" || global.current_zone = "Spaceships")
 	var bg2 = layer_get_id("Background_2")
 	layer_vspeed(bg2, global.general_vspd * .2)
 //}
+
+//Timeline
+var tl_mult = run_duration_start / run_duration
+timeline_speed = global.general_vspd / global.general_vspd_start / tl_div * tl_mult
+
+var time_between_dna = (run_duration - run_duration / 6) / global.dna_box_qtt
+var current_dna = floor(timeline_position / time_between_dna)
+if (timeline_position % time_between_dna < 5 && current_dna = next_dna)
+{
+	sep_right = 0
+	sep_left = 0
+	sep_top = 0
+	sep_bottom = 0
+
+	sprite_sep(spr_dna_box)
+	instance_create_layer(room_width / 2, room_height + sep_top, "Dna_box", obj_dna_box)
+	next_dna ++
+}
+
+show_debug_message(timeline_position)
+
+//Spawning
+for (var i = 0; i < spawn_objects_qtt; i ++)
+{
+	var chance = random(100)
+	if (chance < global.spawn_objects[# i, 1])
+	{
+		var obj = global.spawn_objects[# i, 0]
+		var spr = object_get_sprite(obj)
+		//sprite_sep(spr)
+		var max_div = 5
+		var spr_sep = sprite_get_width(spr) / 2
+		var spawn_y = room_height + spr_sep
+		for (var j = 0; j < (room_width - spr_sep * 2) / max_div; j ++)
+		{
+			var spawn_x = j * max_div
+			var x1 = j - spr_sep
+			var y1 = spawn_x - spr_sep
+			var x2 = j + spr_sep
+			var y2 = spawn_x + spr_sep
+			var enemy_col = collision_rectangle(x1, y1, x2, y2, obj_enemy_dad, true, false)
+			var wall_col = collision_rectangle(x1, y1, x2, y2, obj_wall, true, false)
+			if (enemy_col = false && wall_col = false)
+			{
+				instance_create_layer(spawn_x, spawn_y, "Enemies", obj)
+			}
+		}
+	}
+}

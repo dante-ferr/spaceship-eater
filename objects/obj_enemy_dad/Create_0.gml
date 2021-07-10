@@ -18,3 +18,8 @@ drop = 20
 being_eaten = false
 
 immune_list = ds_list_create()
+
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0

@@ -1,5 +1,8 @@
 {
-  "spriteId": null,
+  "spriteId": {
+    "name": "spr_parasite_minion_shot",
+    "path": "sprites/spr_parasite_minion_shot/spr_parasite_minion_shot.yy",
+  },
   "solid": false,
   "visible": true,
   "spriteMaskId": null,

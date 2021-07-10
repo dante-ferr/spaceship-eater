@@ -1,0 +1,1 @@
+global.spawn_objects[# 1, 1] = .1 //Resistant spaceship

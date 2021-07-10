@@ -14,3 +14,8 @@ target = obj_parasite
 damage = 0
 
 pers_after_attack = false
+
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0

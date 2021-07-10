@@ -3,7 +3,7 @@
 
 var paras = obj_parasite
 var len = 4
-var dir = paras.image_angle - 90 + tent_id * 180
+var dir = paras.angle - 90 + tent_id * 180
 var const_x = paras.x + lengthdir_x(len, dir)
 var const_y = paras.y + lengthdir_y(len, dir)
 
@@ -54,11 +54,7 @@ if (instance_exists(other_tentacle))
 		var enemy_col = instance_place(x, y, obj_enemy_dad)
 		if (enemy_col != noone)
 		{
-			var spr = object_get_sprite(enemy_col)
-			var sep_right = sprite_get_width(spr) - sprite_get_xoffset(spr)
-			var sep_left = sprite_get_xoffset(spr)
-			var sep_top = sprite_get_yoffset(spr)
-			var sep_bottom = sprite_get_height(spr) - sprite_get_yoffset(spr)
+			sprite_sep(object_get_sprite(enemy_col))
 			var ec_x = enemy_col.x
 			var ec_y = enemy_col.y
 			var enemy_col_wall_contact = collision_rectangle(ec_x - sep_left, ec_y - sep_top, ec_x + sep_right, ec_y + sep_bottom, obj_wall, true, 0)

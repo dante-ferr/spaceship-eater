@@ -12,3 +12,8 @@ other_tentacle = noone
 tent_id = 0
 
 target_enemy = noone
+
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0

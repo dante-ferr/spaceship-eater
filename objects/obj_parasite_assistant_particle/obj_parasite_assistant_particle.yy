@@ -1,7 +1,7 @@
 {
   "spriteId": {
-    "name": "Sprite49",
-    "path": "sprites/Sprite49/Sprite49.yy",
+    "name": "spr_parasite_assistant_particle",
+    "path": "sprites/spr_parasite_assistant_particle/spr_parasite_assistant_particle.yy",
   },
   "solid": false,
   "visible": true,
@@ -27,8 +27,8 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Visual",
-    "path": "folders/Objects/Visual.yy",
+    "name": "Particles",
+    "path": "folders/Objects/Particles.yy",
   },
   "resourceVersion": "1.0",
   "name": "obj_parasite_assistant_particle",

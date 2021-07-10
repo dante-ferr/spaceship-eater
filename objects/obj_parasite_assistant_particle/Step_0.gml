@@ -4,4 +4,9 @@
 image_angle += angle_dir
 image_alpha -= .05
 
-if (image_alpha <= 0) instance_destroy()
+image_xscale -= .03
+image_yscale -= .03
+
+if (image_alpha <= 0 || image_xscale <= 0) instance_destroy()
+
+y += global.general_vspd

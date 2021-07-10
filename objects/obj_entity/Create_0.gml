@@ -3,6 +3,7 @@
 
 hspd = 0
 vspd = 0
+spd_mult = 1
 
 collision = false
 wall_collision = noone
@@ -12,3 +13,8 @@ push_strength = 0
 push_dir = 0
 
 room_limit_collision = false
+
+sep_right = 0
+sep_left = 0
+sep_top = 0
+sep_bottom = 0

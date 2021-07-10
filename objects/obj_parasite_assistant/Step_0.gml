@@ -16,7 +16,6 @@ if (near_enemy != noone)
 	if (timer_attack <= 0)
 	{
 		timer_attack = timer_attack_max
-	
 		var shot = instance_create_depth(x, y, depth + global.shot_depth, obj_parasite_assistant_shot)
 		shot.goal_x = near_enemy.x
 		shot.goal_y = near_enemy.y
@@ -24,9 +23,11 @@ if (near_enemy != noone)
 		shot.spd = shot_spd
 	}
 
-	image_angle = point_direction(x, y, near_enemy.x, near_enemy.y)
+	angle = point_direction(x, y, near_enemy.x, near_enemy.y)
 }
 else
 {
-	image_angle = paras.image_angle
+	angle = paras.angle
 }
+
+image_angle += angle_difference(angle, image_angle) * .2

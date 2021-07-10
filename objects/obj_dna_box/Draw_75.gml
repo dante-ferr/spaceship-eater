@@ -1,7 +1,7 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-if (global.show_powers_menu = true && ds_list_size(global.available_powers) = 0)
+if (resume_play_cond)
 {
 	var text_color = make_color_rgb(45, 49, 54)
 	draw_set_color(text_color)

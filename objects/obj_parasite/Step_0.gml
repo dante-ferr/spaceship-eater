@@ -65,6 +65,16 @@ if (create_assistant = true)
 	instance_create_layer(x, y, layer, obj_parasite_assistant)
 }
 
+if (global.powers[# 7, 3] = true && eating_target = false)
+{
+	if (timer_create_gas > 0) timer_create_gas --
+	else if (distance_to_object(obj_poisonous_gas) > 50)
+	{
+		timer_create_gas = timer_create_gas_max
+		instance_create_depth(x, y, depth + 10, obj_poisonous_gas)
+	}
+}
+
 if (tentacle_attack = false)
 {
 	for (var i = 0; i < 3; i ++)
@@ -101,11 +111,12 @@ else switch(global.current_attack)
 			timer_tentacle_attack = timer_tentacle_attack_max
 			tentacle_attack = true
 			var last_tentacle = noone
-			var max_tentacle_length = room_width / 2.75
+			var max_tentacle_length = room_width / 3.4
 			for (var i = 0; i < 2; i ++)
 			{
-				tentacle_goal_x = clamp(mouse_x, x - max_tentacle_length, x + max_tentacle_length)
-				tentacle_goal_y = clamp(mouse_y, y - max_tentacle_length, y + max_tentacle_length)
+				var dir = point_direction(x, y, mouse_x, mouse_y)
+				tentacle_goal_x = x + lengthdir_x(max_tentacle_length, dir) //clamp(mouse_x, x - max_tentacle_length, x + max_tentacle_length)
+				tentacle_goal_y = y + lengthdir_y(max_tentacle_length, dir) //clamp(mouse_y, y - max_tentacle_length, y + max_tentacle_length)
 					
 				var tent = instance_create_depth(x, y, depth + 1, obj_parasite_tentacle)
 				tent.goal_x = tentacle_goal_x
@@ -129,8 +140,7 @@ else switch(global.current_attack)
 		if (target_enemy != noone)
 		{
 			target_enemy.auto_angle = false
-			target_enemy.hspd = 0
-			target_enemy.vspd = 0
+			target_enemy.spd_mult = 0
 			target_enemy.following_parasite_vspd = true
 			target_enemy.timer_attack = target_enemy.timer_attack_max
 		
@@ -187,9 +197,8 @@ else switch(global.current_attack)
 					{
 						push_obj(1, stren, point_direction(x, y, target_enemy.x, target_enemy.y) + 180)
 					}
-				
+					
 					eat_time = eat_time_max
-					target_enemy = noone
 					tentacle_attack = false
 					eating_target = false
 				
@@ -198,7 +207,9 @@ else switch(global.current_attack)
 						target_enemy.auto_angle = true
 						target_enemy.following_parasite_vspd = false
 						target_enemy.being_eaten = false
+						target_enemy.spd_mult = 1
 					}
+					target_enemy = noone
 				}
 			}
 		}
@@ -261,9 +272,7 @@ else if (eating_target = true)
 	angle = point_direction(x, y, tentacle_goal_x, tentacle_goal_y)
 }
 
-var spr = sprite_index
-var sep_top = sprite_get_yoffset(spr)
-var sep_bottom = sprite_get_height(spr) - sprite_get_yoffset(spr)
+sprite_sep(sprite_index)
 
 if (y - sep_top < 0 && position_meeting(x, y + sep_bottom, obj_wall))
 {
