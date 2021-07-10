@@ -9,3 +9,5 @@ hspd = 0
 vspd = 0
 
 angle_spd = random_range(-.75, .75)
+
+can_be_eaten = false

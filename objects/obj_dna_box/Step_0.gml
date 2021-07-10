@@ -1,7 +1,7 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-if (position_meeting(x, y, obj_parasite) && going_to_goal = false && global.show_powers_menu = false)
+if (distance_to_object(obj_parasite) < 37 && going_to_goal = false && global.show_powers_menu = false)
 {
 	going_to_goal = true
 }
@@ -17,7 +17,7 @@ if (going_to_goal = true)
 	
 	if (abs(x - goal_x) < 2 && abs(y - goal_y) < 2)
 	{
-		var my_powers_size = array_length(global.available_powers)
+		var my_powers_size = ds_list_size(global.available_powers)
 		for (var i = 0; i < my_powers_size; i ++)
 		{
 			var len = 30
@@ -25,7 +25,7 @@ if (going_to_goal = true)
 			var xx = x + lengthdir_x(len, dir)
 			var yy = y + lengthdir_y(len, dir)
 			var pb = instance_create_layer(x, y, layer, obj_powers_button)
-			pb.image_index = global.available_powers[i]
+			pb.image_index = ds_list_find_value(global.available_powers, i)
 			pb.goal_x = xx
 			pb.goal_y = yy
 			pb.dna_b = self
@@ -47,10 +47,12 @@ if (abs(pm_y - pm_y_goal) < 3 && set_alarm_0 = true)
 	alarm[0] = alarm_0_time
 }
 
-if (keyboard_check_pressed(vk_escape))
+if (keyboard_check_pressed(vk_escape) && global.show_powers_menu = true &&
+ds_list_size(global.available_powers) = 0)
 {
 	global.general_vspd = global.general_vspd_start
 	global.show_powers_menu = false
+	global.first_dna_box = false
 	instance_destroy()
 }
 

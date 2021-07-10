@@ -3,6 +3,18 @@
 
 event_inherited()
 
-vspd = -.2
+vspd = -.1
 
 auto_angle = true
+
+can_be_eaten = true
+following_parasite_vspd = false
+
+flash_alpha = 0
+flash_color = c_white
+
+drop = 20
+
+being_eaten = false
+
+immune_list = ds_list_create()

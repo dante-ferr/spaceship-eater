@@ -5,7 +5,7 @@ image_speed = 0
 image_xscale = 0
 image_yscale = 0
 
-show_description = false
+description_icon = false
 
 powers_sep = 0
 description_board_height = 0
@@ -15,5 +15,7 @@ dna_b = noone
 
 goal_x = x
 goal_y = y
+
+disappear = false
 
 sm = true

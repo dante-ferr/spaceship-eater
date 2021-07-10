@@ -11,10 +11,13 @@ x = clamp(lerp(x, const_x, const_pos_amount), obj_parasite.x - parasite_sep, obj
 y = clamp(lerp(y, const_y, const_pos_amount), obj_parasite.y - parasite_sep, obj_parasite.y + parasite_sep)
 
 scale_max = .9
-var scale = obj_parasite.hp * scale_max / obj_parasite.max_hp
-image_xscale = scale
-image_yscale = scale
+var min_scale = .4
+var scale = obj_parasite.hp * (scale_max - min_scale) / obj_parasite.max_hp
+image_xscale = min_scale + scale
+image_yscale = min_scale + scale
 
 image_angle = start_angle + obj_parasite.angle
 
 image_index = index	
+
+image_alpha = obj_parasite.image_alpha

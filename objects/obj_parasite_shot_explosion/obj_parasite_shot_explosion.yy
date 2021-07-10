@@ -8,8 +8,8 @@
   "spriteMaskId": null,
   "persistent": false,
   "parentObjectId": {
-    "name": "obj_ex_steam_dad",
-    "path": "objects/obj_ex_steam_dad/obj_ex_steam_dad.yy",
+    "name": "obj_explosion_dad",
+    "path": "objects/obj_explosion_dad/obj_explosion_dad.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,
@@ -27,8 +27,8 @@
   "properties": [],
   "overriddenProperties": [],
   "parent": {
-    "name": "Explosions and Steams",
-    "path": "folders/Objects/Explosions and Steams.yy",
+    "name": "Visual",
+    "path": "folders/Objects/Visual.yy",
   },
   "resourceVersion": "1.0",
   "name": "obj_parasite_shot_explosion",

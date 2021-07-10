@@ -8,8 +8,8 @@
   "spriteMaskId": null,
   "persistent": false,
   "parentObjectId": {
-    "name": "shot_dad",
-    "path": "objects/shot_dad/shot_dad.yy",
+    "name": "obj_bomb_dad",
+    "path": "objects/obj_bomb_dad/obj_bomb_dad.yy",
   },
   "physicsObject": false,
   "physicsSensor": false,

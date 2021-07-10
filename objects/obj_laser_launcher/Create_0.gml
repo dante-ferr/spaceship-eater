@@ -10,3 +10,5 @@ laser.l_launcher = self
 
 particle_timer = 8
 alarm[0] = particle_timer
+
+can_be_eaten = false

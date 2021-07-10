@@ -3,13 +3,42 @@
 
 event_inherited()
 
+eat_damage = eat_damage_start + global.powers[# 0, 5] * global.powers[# 0, 2]
+shot_damage = shot_damage_start + global.powers[# 1, 5] * global.powers[# 1, 2]
+max_hp = max_hp_start + global.powers[# 2, 5] * global.powers[# 2, 2]
+//hp = max_hp
+spd = spd_start + global.powers[# 3, 5] * global.powers[# 3, 2]
+assistant_shot_damage = assistant_shot_damage_start + global.powers[# 4, 5] * global.powers[# 4, 2]
+explosive_virus_damage = explosive_virus_damage_start + global.powers[# 5, 5] * global.powers[# 5, 2]
+flesh_bomb_damage = flesh_bomb_damage_start + global.powers[# 6, 5] * global.powers[# 6, 2]
+gas_damage = gas_damage_start + global.powers[# 7, 5] * global.powers[# 7, 2]
+
+if (timer_immune > 0)
+{
+	timer_immune --
+	if (timer_immune_dis > 0)
+	{
+		timer_immune_dis --
+	}
+	else
+	{
+		image_alpha = !image_alpha
+		timer_immune_dis = timer_immune_dis_max
+	}
+}
+else
+{
+	image_alpha = 1
+}
+
+/*
 if (set_stats = true)
 {
 	set_stats = false
 	
 	set_stats_again()
 	hp = max_hp
-}
+}*/
 
 var right = keyboard_check(ord("D"))
 var left = keyboard_check(ord("A"))
@@ -19,11 +48,228 @@ var bottom = keyboard_check(ord("S"))
 var h_spd = (right - left) * spd
 var v_spd = (bottom - top) * spd
 
-if (v_spd < 0) v_spd += global.general_vspd
+var click = mouse_check_button_pressed(mb_left)
 
-hspd = lerp(hspd, h_spd, .1)
-vspd = lerp(vspd, v_spd, .1)
+if (target_enemy = noone)
+{
+	if (v_spd < 0) v_spd += global.general_vspd
+		
+	hspd = lerp(hspd, h_spd, .05)
+	vspd = lerp(vspd, v_spd, .05)
+}
 
-angle += angle_difference(point_direction(x, y, mouse_x, mouse_y), angle) * .2
+if (create_assistant = true)
+{
+	create_assistant = false
+	
+	instance_create_layer(x, y, layer, obj_parasite_assistant)
+}
+
+if (tentacle_attack = false)
+{
+	for (var i = 0; i < 3; i ++)
+	{
+		if (keyboard_check_pressed(ord(string(i + 1)))) global.current_attack = i
+	}
+	if (keyboard_check_pressed(vk_shift))
+	{
+		if (global.current_attack = 2) global.current_attack = 0
+		else global.current_attack ++
+	}
+	/*
+	if (keyboard_check_pressed(ord("1"))) global.current_attack = 0
+	if (keyboard_check_pressed(ord("2"))) global.current_attack = 1
+	if (keyboard_check_pressed(ord("3"))) global.current_attack = 2*/
+}
+
+var dna = obj_dna_box
+if (instance_exists(dna) && (dna.going_to_goal = true || global.show_powers_menu = true))
+{
+	x = lerp(x, dna.x, .03)
+	y = lerp(y, dna.y - 20, .03)
+	
+	hspd = 0
+	vspd = 0
+}
+else switch(global.current_attack)
+{
+	#region Tentacle Attack
+	case 0:
+		if (timer_tentacle_attack > 0) timer_tentacle_attack --
+		else if (click = true && tentacle_attack = false && global.powers[# 0, 3] = true)
+		{
+			timer_tentacle_attack = timer_tentacle_attack_max
+			tentacle_attack = true
+			var last_tentacle = noone
+			var max_tentacle_length = room_width / 2.75
+			for (var i = 0; i < 2; i ++)
+			{
+				tentacle_goal_x = clamp(mouse_x, x - max_tentacle_length, x + max_tentacle_length)
+				tentacle_goal_y = clamp(mouse_y, y - max_tentacle_length, y + max_tentacle_length)
+					
+				var tent = instance_create_depth(x, y, depth + 1, obj_parasite_tentacle)
+				tent.goal_x = tentacle_goal_x
+				tent.goal_y = tentacle_goal_y
+				tent.tentacle_spd = tentacle_spd
+				tent.tentacle_return_spd = tentacle_return_spd
+				tent.t_spd = tentacle_spd
+				tent.tent_id = i
+				if (last_tentacle != noone)
+				{
+					tent.other_tentacle = last_tentacle
+					last_tentacle.other_tentacle = tent
+				}
+			
+				last_tentacle = tent
+			}
+		
+			push_obj(5, 4, point_direction(x, y, mouse_x, mouse_y) + 180)
+		}
+	
+		if (target_enemy != noone)
+		{
+			target_enemy.auto_angle = false
+			target_enemy.hspd = 0
+			target_enemy.vspd = 0
+			target_enemy.following_parasite_vspd = true
+			target_enemy.timer_attack = target_enemy.timer_attack_max
+		
+			target_enemy.being_eaten = true
+		
+			var spd = sqrt(sqr(hspd) + sqr(vspd))
+			var dir = point_direction(x, y, target_enemy.x, target_enemy.y)
+			if (eating_target = false)
+			{
+				if (distance_to_object(target_enemy) > spd)
+				{
+					var len = -tentacle_return_spd
+					hspd = lengthdir_x(len, dir)
+					vspd = lengthdir_y(len, dir)
+				}
+				else
+				{
+					x = target_enemy.x
+					y = target_enemy.y
+					eating_target = true
+				}
+			}
+		
+			if (eating_target = true)
+			{
+				hspd = lerp(hspd, target_enemy.x - x, .2)
+				vspd = lerp(vspd, target_enemy.y - y, .2)
+			
+				if (target_enemy.hp > 0)
+				{
+					///show_message(eat_time)
+					var len = .2
+					if (eat_time > 0)
+					{
+						eat_time --
+					}
+					else
+					{
+						damage_to_enemy(eat_damage, false)
+						eat_time = eat_time_max
+						hp += eat_damage / 2
+						if (target_enemy.hp > 0) push_obj(1, 3, random(360))
+					}
+				}
+				if (target_enemy.hp <= 0 || click)
+				{
+					var stren = 2
+					if (right || left || top || bottom)
+					{
+						hspd = (right - left) * stren
+						vspd = (bottom - top) * stren
+					}
+					else
+					{
+						push_obj(1, stren, point_direction(x, y, target_enemy.x, target_enemy.y) + 180)
+					}
+				
+					eat_time = eat_time_max
+					target_enemy = noone
+					tentacle_attack = false
+					eating_target = false
+				
+					if (instance_exists(target_enemy))
+					{
+						target_enemy.auto_angle = true
+						target_enemy.following_parasite_vspd = false
+						target_enemy.being_eaten = false
+					}
+				}
+			}
+		}
+		break
+		#endregion
+		
+	#region Shot
+	case 1:
+		var shot_price = shot_damage / 6.5
+		if (timer_shot > 0) timer_shot --
+		else if (click = true && global.powers[# 1, 3] = true && hp > shot_price)
+		{
+			timer_shot = timer_shot_max
+			var len = 50
+			var dir = point_direction(x, y, mouse_x, mouse_y)
+			
+			var shot = instance_create_depth(x, y, depth + global.shot_depth, obj_parasite_shot)
+			shot.goal_x = x + lengthdir_x(len, dir)
+			shot.goal_y = y + lengthdir_y(len, dir)
+			shot.damage = shot_damage
+			shot.spd = shot_spd
+			shot.creator = self
+			
+			hp -= shot_price
+			push_obj(1, 3, dir + 180)
+		}
+		break
+	#endregion
+		
+	#region Flesh Bomb
+	case 2:
+		var shot_price = shot_damage / 6.5
+		if (timer_shot > 0) timer_shot --
+		else if (click = true && global.powers[# 6, 3] = true && hp > shot_price)
+		{
+			timer_shot = timer_shot_max
+			var len = 50
+			var dir = point_direction(x, y, mouse_x, mouse_y)
+			
+			var shot = instance_create_depth(x, y, depth + global.shot_depth, obj_parasite_bomb)
+			shot.goal_x = x + lengthdir_x(len, dir)
+			shot.goal_y = y + lengthdir_y(len, dir)
+			shot.damage = shot_damage
+			shot.spd = shot_spd
+			shot.creator = self
+			
+			hp -= shot_price
+			push_obj(1, 3, dir + 180)
+		}	
+		break
+	#endregion
+}
+
+if (tentacle_attack = false)
+{
+	angle += angle_difference(point_direction(x, y, mouse_x, mouse_y), angle) * .2
+}
+else if (eating_target = true)
+{
+	angle = point_direction(x, y, tentacle_goal_x, tentacle_goal_y)
+}
+
+var spr = sprite_index
+var sep_top = sprite_get_yoffset(spr)
+var sep_bottom = sprite_get_height(spr) - sprite_get_yoffset(spr)
+
+if (y - sep_top < 0 && position_meeting(x, y + sep_bottom, obj_wall))
+{
+	defeated = true
+}
+
+if (defeated = true) instance_destroy()
 
 //if (instance_exists(wall_collision)) push_obj(2, 5, point_direction(x, y, wall_collision.x, wall_collision.y) + 180)

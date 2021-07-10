@@ -7,3 +7,10 @@ explosion_type = noone
 
 set_spd = true
 spd = 0
+
+creator = noone
+
+target = obj_parasite
+damage = 0
+
+pers_after_attack = false

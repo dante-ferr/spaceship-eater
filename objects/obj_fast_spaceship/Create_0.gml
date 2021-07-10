@@ -3,7 +3,7 @@
 
 event_inherited()
 
-hspd = sign(room_width / 2 - x) * 1.3
+h_spd = sign(room_width / 2 - x) * 1.3
 
 timer_attack_max = 115
 timer_attack = timer_attack_max

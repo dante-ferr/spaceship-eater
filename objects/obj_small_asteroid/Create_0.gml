@@ -9,3 +9,5 @@ hspd = sign(room_width / 2 - x) * random_range(.5, 1.5)
 vspd = sign(room_height / 2 - y) * random_range(.5, 1.5)
 
 angle_spd = random_range(-1, 1)
+
+can_be_eaten = false

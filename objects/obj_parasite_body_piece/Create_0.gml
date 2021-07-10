@@ -3,7 +3,7 @@
 
 event_inherited()
 
-const_pos_amount = random_range(.18, .3)
+const_pos_amount = random_range(.09, .25/*.18, .3*/)
 start_angle = 0
 
 index = 0

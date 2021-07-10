@@ -15,6 +15,7 @@ explosive_virus_damage_start = 0
 flesh_bomb_damage_start = 0
 gas_damage_start = 0
 
+/*
 function set_stats_again() {
 	ini_open("savedata.ini")
 	spd = ini_read_real("stats", "spd", spd_start)
@@ -27,10 +28,44 @@ function set_stats_again() {
 	flesh_bomb_damage = ini_read_real("stats", "flesh_bomb_damage", flesh_bomb_damage_start)
 	gas_damage = ini_read_real("stats", "gas_damage", gas_damage_start)
 	ini_close()
-}
+}*/
+
+shot_spd = 3
 
 angle = 0
 collision = true
+
+room_limit_collision = true
+defeated = false
+
+global.current_attack = 0
+
+eat_time_max = 20
+eat_time = eat_time_max
+
+timer_tentacle_attack_max = 70
+timer_tentacle_attack = timer_tentacle_attack_max
+
+tentacle_attack = false
+eating_target = false
+tentacle_goal_x = 0
+tentacle_goal_y = 0
+tentacle_spd = 13
+tentacle_return_spd = -7
+target_enemy = noone
+
+create_assistant = true
+
+timer_shot_max = 40
+timer_shot = timer_shot_max
+
+timer_immune_max = 50
+timer_immune = 0
+
+timer_immune_dis_max = 10
+timer_immune_dis = 0
+
+pers_after_attack = true
 
 var body_pieces_number = 6
 for (var i = 0; i < body_pieces_number; i ++)

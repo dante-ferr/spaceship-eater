@@ -11,13 +11,15 @@ global.show_powers_menu = false
 room_border_sep = 8
 //powers_menu_surf = surface_create(room_width, room_height / 2)
 
+bottom_space = 10
+
 pm_width_goal = room_width - room_border_sep * 2
 pm_width = 0
-pm_height_goal = room_height / 2
+pm_height_goal = room_height / 2 + bottom_space
 pm_height = 0
 
 pm_x = y
-pm_y_goal = room_border_sep + pm_height_goal / 2
+pm_y_goal = room_border_sep
 pm_y = y
 
 pb_id = 0
@@ -27,18 +29,25 @@ alarm_0_time = 7
 
 powers_sep = (room_width - room_border_sep * 2) / global.powers_qtt
 create_my_powers = true
-var pow = ds_list_create()
-for (var i = 0; i < global.powers_qtt; i ++)
+randomize()
+if (global.first_dna_box = false)
 {
-	ds_list_add(pow, i)
-}
+	var pow = ds_list_create()
+	for (var i = 0; i < global.powers_qtt; i ++)
+	{
+		ds_list_add(pow, i)
+	}
 
-for (var i = 0; i < global.dna_box_power_qtt; i ++)
+	for (var i = 0; i < global.dna_box_power_qtt; i ++)
+	{
+		var list_size = ds_list_size(pow)
+		var pw = irandom(list_size - 1)
+		ds_list_delete(pow, pw)
+		ds_list_add(global.available_powers, pw)
+	}
+	ds_list_destroy(pow)
+}
+else
 {
-	var list_size = ds_list_size(pow)
-	var pw = irandom(list_size - 1)
-	ds_list_delete(pow, pw)
-	ds_list_add(global.available_powers, pw)
+	ds_list_add(global.available_powers, 0)
 }
-
-ds_list_destroy(pow)

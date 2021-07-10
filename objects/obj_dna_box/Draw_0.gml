@@ -12,9 +12,9 @@ if (global.show_powers_menu = true)
 	pm_y = lerp(pm_y, pm_y_goal, .2)
 	
 	var x1 = pm_x - pm_width / 2
-	var y1 = pm_y - pm_height / 2
+	var y1 = pm_y
 	var x2 = pm_x + pm_width / 2
-	var y2 = pm_y + pm_height / 2
-	var color = make_color_rgb(91, 92, 105)
+	var y2 = pm_y + pm_height
+	var color = make_color_rgb(115, 115, 127)
 	draw_rectangle_color(x1, y1, x2, y2, color, color, color, color, false)
 }
