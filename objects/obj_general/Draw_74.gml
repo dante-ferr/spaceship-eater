@@ -82,12 +82,29 @@ switch(room)
 		
 		if (global.show_tutorial = true)
 		{
-			var kp_spr = spr_khilor_portrait
+			tutorial_scale = lerp(tutorial_scale, 1, .2)
+		}
+		else
+		{
+			tutorial_scale = lerp(tutorial_scale, 0, .2)
+		}
+		if (tutorial_scale > .1)
+		{
+			var gui_w = view_get_wport(0)
+			var kp_spr = spr_khilor_portrait * global.gui_draw_mult
 			var kp_w = sprite_get_width(kp_spr)
-			var kp_h = sprite_get_height(kp_spr)
 			var xx = sep
-			var yy = global.
-			draw_sprite_ext(kp_spr, 0, xx, yy)
+			var yy = gui_w - kp_spr
+			draw_sprite_ext(kp_spr, 0, xx, yy, global.gui_draw_mult * tutorial_scale, global.gui_draw_mult * tutorial_scale, 0, c_white, 1)
+			
+			var chat_sep = 30
+			var chat_w = sprite_get_width(spr_chat)
+			var chat_h = sprite_get_height(spr_chat)
+			var chat_x = xx + kp_w + chat_sep
+			var chat_y = yy
+			draw_sprite_ext(spr_chat, 0, chat_x, chat_y, global.gui_draw_mult * tutorial_scale, global.gui_draw_mult * tutorial_scale, 0, c_white, 1)
+			
+			
 		}
 		
 		break

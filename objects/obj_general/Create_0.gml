@@ -45,6 +45,7 @@ global.texts[# 30, 0] = "Parece que o nosso dispositivo de voltar no tempo funci
 
 global.tutorial_texts_qtt = 3
 global.show_tutorial = false
+tutorial_scale = 0
 global.tutorial = ds_grid_create(global.tutorial_texts_qtt, 2)
 /*
 	Tutorial text
