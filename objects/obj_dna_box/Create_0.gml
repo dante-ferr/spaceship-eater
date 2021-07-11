@@ -18,6 +18,8 @@ pm_width = 0
 pm_height_goal = room_height / 2 + bottom_space
 pm_height = 0
 
+resume_play_cond = false
+
 pm_x = y
 pm_y_goal = room_border_sep
 pm_y = y
@@ -28,22 +30,22 @@ set_alarm_0 = true
 alarm_0_time = 7
 
 powers_sep = (room_width - room_border_sep * 2) / global.powers_qtt
-create_my_powers = true
 randomize()
 if (global.first_dna_box = false)
 {
 	var pow = ds_list_create()
 	for (var i = 0; i < global.powers_qtt; i ++)
 	{
-		ds_list_add(pow, i)
+		if (global.powers[# i, 3] = false) ds_list_add(pow, i)
 	}
-
+	
 	for (var i = 0; i < global.dna_box_power_qtt; i ++)
 	{
 		var list_size = ds_list_size(pow)
-		var pw = irandom(list_size - 1)
-		ds_list_delete(pow, pw)
+		var pw = ds_list_find_value(pow, irandom(list_size - 1))
+		
 		ds_list_add(global.available_powers, pw)
+		ds_list_delete(pow, ds_list_find_index(pow, pw))
 	}
 	ds_list_destroy(pow)
 }

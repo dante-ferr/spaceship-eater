@@ -9,3 +9,5 @@ timer_attack = timer_attack_max
 shot_spd = 3
 
 hp = 200
+
+damage_to_kss = 40

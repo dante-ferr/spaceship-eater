@@ -18,3 +18,6 @@ sep_right = 0
 sep_left = 0
 sep_top = 0
 sep_bottom = 0
+
+flash_alpha = 0
+flash_color = c_white

@@ -1,1 +1,1 @@
-global.spawn_objects[# 1, 1] = .2 //Resistant spaceship
+global.spawn_objects[# 1, 1] = 1 //Resistant spaceship

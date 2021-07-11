@@ -21,3 +21,5 @@ image_angle = start_angle + obj_parasite.angle
 image_index = index	
 
 image_alpha = obj_parasite.image_alpha
+
+flash_alpha = obj_parasite.flash_alpha

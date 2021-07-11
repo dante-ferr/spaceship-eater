@@ -73,7 +73,8 @@ timer_shot = timer_shot_max
 timer_immune_max = 50
 timer_immune = 0
 
-timer_immune_dis_max = 10
+immune_dis = true
+timer_immune_dis_max = 7
 timer_immune_dis = 0
 
 pers_after_attack = true

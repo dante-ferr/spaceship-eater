@@ -10,7 +10,7 @@ if (following_parasite_vspd = false)
 	y += global.general_vspd
 }
 
-if (x > room_width + 100 || x < -100 || y > room_height + 200 || y < -100) instance_destroy()
+if (x > room_width + 100 || x < -100 || y < -100) instance_destroy()
 
 if (hp <= 0)
 {

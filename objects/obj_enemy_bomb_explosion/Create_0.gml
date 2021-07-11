@@ -3,4 +3,6 @@
 
 event_inherited()
 pers_after_attack = true
-damage = 30
+damage = 
+
+image_spd = 1.5

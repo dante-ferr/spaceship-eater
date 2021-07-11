@@ -8,3 +8,6 @@ start_angle = 0
 
 index = 0
 image_speed = 0
+
+flash_alpha = 0
+flash_color = c_white

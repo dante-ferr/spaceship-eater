@@ -10,3 +10,10 @@ if (being_eaten = true)
 {
 	gun.timer_shot = gun.timer_shot_max
 }
+
+hp = 150
+
+timer_attack_max = 110
+timer_attack = timer_attack_max
+
+damage_to_kss = 60

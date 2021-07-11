@@ -13,4 +13,6 @@ image_yscale += scale_spd
 
 if (!instance_exists(l_launcher)) instance_destroy()
 
+damage_to_parasite(damage)
+
 y += global.general_vspd

@@ -14,4 +14,5 @@ else if (x > 0 && x < room_width && y > global.attack_stop_y)
 	bomb.creator = self
 	
 	bomb.spd = bomb_spd
+	audio_play_sound(snd_enemy_bomb, 10, false)
 }

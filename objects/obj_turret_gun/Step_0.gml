@@ -22,10 +22,10 @@ y = lerp(y, const_y, amount)
 
 image_angle += angle_difference(point_direction(x, y, obj_parasite.x, obj_parasite.y), image_angle) * .1
 
-if (timer_shot > 0) timer_shot --
+if (turret.timer_attack > 0) turret.timer_attack --
 else if (x > 0 && x < room_width && y > global.attack_stop_y)
 {
-	timer_shot = timer_shot_max
+	turret.timer_attack = turret.timer_attack_max
 	
 	var shot = instance_create_depth(x, y, depth + global.shot_depth, obj_enemy_big_shot)
 	shot.goal_x = x + lengthdir_x(30, image_angle)
@@ -36,6 +36,11 @@ else if (x > 0 && x < room_width && y > global.attack_stop_y)
 	x += lengthdir_x(8, image_angle + 180)
 	y += lengthdir_y(8, image_angle + 180)
 	
+	global.shake_time = 3
+	global.shake_power = 1.5
+	
 	var steam = instance_create_depth(x + lengthdir_x(16, image_angle), y + lengthdir_y(16, image_angle), depth - 1, obj_shot_steam)
 	steam.image_angle = image_angle
+	
+	audio_play_sound(snd_enemy_shot, 10, false)
 }

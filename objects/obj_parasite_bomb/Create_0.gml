@@ -5,7 +5,7 @@ event_inherited()
 
 explosion_type = obj_parasite_bomb_explosion
 
-timer_flying_max = 120
+timer_flying_max = 60
 timer_flying = timer_flying_max
 
 target = obj_enemy_dad

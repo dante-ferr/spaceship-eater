@@ -6,7 +6,7 @@ if (distance_to_object(obj_parasite) < 37 && going_to_goal = false && global.sho
 	going_to_goal = true
 }
 
-if (global.first_dna_box = true && y < room_height - 30)
+if (global.first_dna_box = true && y < goal_y)
 {
 	global.general_vspd = 0
 }
@@ -52,14 +52,20 @@ if (abs(pm_y - pm_y_goal) < 3 && set_alarm_0 = true)
 	alarm[0] = alarm_0_time
 }
 
-resume_play_cond = (keyboard_check_pressed(vk_escape) && global.show_powers_menu = true &&
-(global.first_dna_box = false || ds_list_size(global.available_powers)) = 0) || y < -20
+resume_play_cond = global.show_powers_menu = true && ds_list_size(global.available_powers) = 0 &&
+(global.first_dna_box = false || ds_list_size(global.available_powers) = 0)
 if (resume_play_cond = true)
 {
-	global.general_vspd = global.general_vspd_start
-	global.show_powers_menu = false
-	global.first_dna_box = false
-	instance_destroy()
+	if (keyboard_check_pressed(vk_escape))
+	{
+		global.general_vspd = global.general_vspd_start
+		global.show_powers_menu = false
+		global.first_dna_box = false
+		
+		instance_destroy()
+	}
 }
+
+if (y < -20) instance_destroy()
 
 y += global.general_vspd

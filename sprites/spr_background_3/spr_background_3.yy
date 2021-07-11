@@ -7,15 +7,15 @@
   "edgeFiltering": false,
   "collisionTolerance": 0,
   "swfPrecision": 2.525,
-  "bbox_left": 43,
-  "bbox_right": 327,
-  "bbox_top": 7,
-  "bbox_bottom": 217,
+  "bbox_left": 60,
+  "bbox_right": 344,
+  "bbox_top": 20,
+  "bbox_bottom": 240,
   "HTile": false,
   "VTile": false,
   "For3D": false,
-  "width": 336,
-  "height": 224,
+  "width": 370,
+  "height": 250,
   "textureGroupId": {
     "name": "Default",
     "path": "texturegroups/Default",
@@ -24,9 +24,9 @@
   "gridX": 0,
   "gridY": 0,
   "frames": [
-    {"compositeImage":{"FrameId":{"name":"d5223242-84a7-4bc1-b315-0903e31642cc","path":"sprites/spr_background_3/spr_background_3.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
-        {"FrameId":{"name":"d5223242-84a7-4bc1-b315-0903e31642cc","path":"sprites/spr_background_3/spr_background_3.yy",},"LayerId":{"name":"99328b54-0225-4bb2-8dae-9f8f53089de5","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
-      ],"parent":{"name":"spr_background_3","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","name":"d5223242-84a7-4bc1-b315-0903e31642cc","tags":[],"resourceType":"GMSpriteFrame",},
+    {"compositeImage":{"FrameId":{"name":"1fc1dbc6-98a7-463c-8d76-e47b782512fe","path":"sprites/spr_background_3/spr_background_3.yy",},"LayerId":null,"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},"images":[
+        {"FrameId":{"name":"1fc1dbc6-98a7-463c-8d76-e47b782512fe","path":"sprites/spr_background_3/spr_background_3.yy",},"LayerId":{"name":"8784b390-7efe-4622-bcb1-f8a9e956ad74","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","name":"","tags":[],"resourceType":"GMSpriteBitmap",},
+      ],"parent":{"name":"spr_background_3","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","name":"1fc1dbc6-98a7-463c-8d76-e47b782512fe","tags":[],"resourceType":"GMSpriteFrame",},
   ],
   "sequence": {
     "spriteId": {"name":"spr_background_3","path":"sprites/spr_background_3/spr_background_3.yy",},
@@ -41,7 +41,7 @@
     "moments": {"Keyframes":[],"resourceVersion":"1.0","resourceType":"KeyframeStore<MomentsEventKeyframe>",},
     "tracks": [
       {"name":"frames","spriteId":null,"keyframes":{"Keyframes":[
-            {"id":"faed9e3d-560b-42cb-b01c-193efe0e0643","Key":0.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"d5223242-84a7-4bc1-b315-0903e31642cc","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
+            {"id":"e71081a1-3b9e-48a8-b9dd-041f4d3a83b8","Key":0.0,"Length":1.0,"Stretch":false,"Disabled":false,"IsCreationKey":false,"Channels":{"0":{"Id":{"name":"1fc1dbc6-98a7-463c-8d76-e47b782512fe","path":"sprites/spr_background_3/spr_background_3.yy",},"resourceVersion":"1.0","resourceType":"SpriteFrameKeyframe",},},"resourceVersion":"1.0","resourceType":"Keyframe<SpriteFrameKeyframe>",},
           ],"resourceVersion":"1.0","resourceType":"KeyframeStore<SpriteFrameKeyframe>",},"trackColour":0,"inheritsTrackColour":true,"builtinName":0,"traits":0,"interpolation":1,"tracks":[],"events":[],"modifiers":[],"isCreationTrack":false,"resourceVersion":"1.0","tags":[],"resourceType":"GMSpriteFramesTrack",},
     ],
     "visibleRange": null,
@@ -65,7 +65,7 @@
     "resourceType": "GMSequence",
   },
   "layers": [
-    {"visible":true,"isLocked":false,"blendMode":0,"opacity":100.0,"displayName":"default","resourceVersion":"1.0","name":"99328b54-0225-4bb2-8dae-9f8f53089de5","tags":[],"resourceType":"GMImageLayer",},
+    {"visible":true,"isLocked":false,"blendMode":0,"opacity":100.0,"displayName":"default","resourceVersion":"1.0","name":"8784b390-7efe-4622-bcb1-f8a9e956ad74","tags":[],"resourceType":"GMImageLayer",},
   ],
   "nineSlice": null,
   "parent": {

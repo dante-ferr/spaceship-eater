@@ -3,4 +3,17 @@
 
 draw_set_font(fnt_main)
 
-draw_surface(walls_surf, 0, -global.next_grid)
+switch(room)
+{
+	#region Title Room
+	case rm_title:
+		draw_sprite(spr_title, 0, room_width / 2, room_height / 2)
+		break
+	#endregion
+	
+	#region Run Room
+	case rm_run:
+		
+		break
+	#endregion
+}

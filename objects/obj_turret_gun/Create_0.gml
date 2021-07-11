@@ -4,7 +4,6 @@
 set_start_pos = true
 turret = noone
 
-timer_shot_max = 110
-timer_shot = timer_shot_max
+timer_shot = 0
 
 shot_spd = 3

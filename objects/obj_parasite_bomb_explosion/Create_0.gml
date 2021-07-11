@@ -4,3 +4,5 @@
 event_inherited()
 pers_after_attack = true
 damage = obj_parasite.flesh_bomb_damage
+
+image_spd = 1.5

@@ -14,4 +14,6 @@ else if (x > 0 && x < room_width && y > global.attack_stop_y)
 	shot.creator = self
 	
 	shot.spd = shot_spd
+	
+	audio_play_sound(snd_enemy_shot, 10, false)
 }

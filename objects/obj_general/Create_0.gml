@@ -1,52 +1,11 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-global.general_vspd_start = -.35
-global.general_vspd = global.general_vspd_start
-
-global.current_zone = "Spaceships"
-
-next_grid_max = 16
-global.next_grid = 0
-
-creating_wall = [false, false]
-
-global.wall_size = 16
-walls_surf = surface_create(room_width, ceil((room_height * 1.5) / global.wall_size) * global.wall_size)
-current_wall = noone
-global.wall_max_height = 0
-global.wall_height = 0
-wall_count = [0, 0]
-set_wall_height = [true, true]
-global.wall_height = [0, 0]
-global.wall_creation_y = room_height + global.wall_size * 3
-
-global.explosion_depth = -2
-global.shot_depth = 4
-global.particle_depth = -6
-
-global.attack_stop_y = 20
-
-bg_obj_frames = [0, 0]
-
-sep_right = 0
-sep_left = 0
-sep_top = 0
-sep_bottom = 0
-
-//Coins and dna
-global.first_dna_box = true
-global.dna_price_start = 100
-global.dna_price = global.dna_price_start
-global.dna_price_growing = global.dna_price_start / 5
-global.dna_box_qtt = 6
-next_dna = 0
-
-global.crystals = 300
-global.stars = 0
+tp = 0
 
 //Texts
 global.gui_draw_mult = view_get_wport(0) / camera_get_view_width(view_camera[0])
+global.text_color = make_color_rgb(45, 49, 54)
 global.language = 0
 /*
 	0 -> Português
@@ -78,114 +37,22 @@ global.texts[# 21, 0] = "APRIMORAR"
 global.texts[# 22, 0] = "Aprimore para "
 global.texts[# 23, 0] = "Pressione ESC para continuar o jogo."
 global.texts[# 24, 0] = "Preço: "
-//global.texts[# 16, 0] = 
-//global.texts[# 17, 0] = 
+global.texts[# 25, 0] = "Jogar"
+global.texts[# 26, 0] = "Reiniciar Progresso"
+global.texts[# 27, 0] = "Olá, criatura, você tem uma missão muito importante para cumprir. Eu sou o Lorde Khilor, e estou perfurando a Terra com o laser gigante atrás de você. O laser deve chegar ao núcleo da Terra e provocar sua explosão antes que minha nave seja destruída. Todo o meu exército de espaçonaves foi derrotado, então você, a criatura mais poderosa já criada em meus laboratórios, deve proteger a minha nave e destruir a Fábrica de Espaçonaves dos humanos, que está situada entre a minha espaçonave e a Terra. Atente-se à sua saúde, que está representada pela barra vermelha, e à saúde da minha espaçonave, representada pela barra verde. Seu potencial está limitado, pois todas as nossas caixas de DNA se perderam pelo espaço depois que nosso armazém de DNA foi destruído, mas você pode encontrá-las pelo caminho."
+global.texts[# 29, 0] = "Você acabou de ganhar a primeira habilidade que te permite atacar. Pressione o botão direito do mouse para usá-la, e aperte SHIFT ou use o SCROOL para selecionar outra hablidade que poderá ser desbloqueada depois. Para coletar e aprimorar os poderes das próximas caixas de DNA, você vai precisar de ESTRELAS e de CRISTAIS. Mas você pode roubá-los de inimigos derrotados."
+global.texts[# 30, 0] = "Parece que o nosso dispositivo de voltar no tempo funcionou! Ele sempre será ativado quando você morrer ou quando minha nave for destruída. Suas habilidades melhoradas e seus cristais serão mantidos, mas você perderá todas as suas estrelas e você deverá escolher suas habilidades novamente. Lembre-se de que, se o jogo for fechado, essas informações não serão salvas."
 
-x = y / 60
-
-//Powers
-global.power_start_price = 100
-global.power_price_growing = global.power_start_price / 5
-global.dna_box_power_qtt = 2
-global.powers_qtt = 8
-global.level_qtt = 5
-
-global.powers = ds_grid_create(global.powers_qtt, 7)
-global.available_powers = ds_list_create()
+global.tutorial_texts_qtt = 3
+global.show_tutorial = false
+global.tutorial = ds_grid_create(global.tutorial_texts_qtt, 2)
 /*
-	Name
-	Description
-	Level
-	Being Used
-	Text
-	Improvement
-	Price
+	Tutorial text
+	Already been used
 */
 
-for (var i = 0; i < global.powers_qtt; i ++)
+for (var i = 0; i < global.tutorial_texts_qtt; i ++)
 {
-	global.powers[# i, 0] = global.texts[# i * 2, global.language]
-	global.powers[# i, 1] = global.texts[# i * 2 + 1, global.language]
-	
-	ini_open("savedata.ini")
-	global.powers[# i, 2] = 6//ini_read_real("powers", "power" + string(i) + "level", 1)
-	global.powers[# i, 3] = false
-	global.powers[# i, 6] = ini_read_real("powers", "power" + string(i) + "price", global.power_start_price)
-	ini_close()
-}
-
-global.powers[# 0, 3] = true
-
-var pr = instance_create_layer(room_width / 2, 40, "Parasite", obj_parasite)
-pr.spd_start = 1
-pr.max_hp_start = 100
-pr.hp = pr.max_hp_start
-pr.eat_time_start = 40
-pr.eat_damage_start = 28
-pr.shot_damage_start = 70
-pr.assistant_shot_damage_start = 30
-pr.explosive_virus_damage_start = 20
-pr.flesh_bomb_damage_start = 100
-pr.gas_damage_start = 10
-
-var pow = 0
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.eat_damage_start / (global.level_qtt / 2)
-
-var pow = 1
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.shot_damage_start / global.level_qtt
-
-var pow = 2
-global.powers[# pow, 4] = global.texts[# 18, 0] //HP
-global.powers[# pow, 5] = pr.max_hp_start / global.level_qtt
-
-var pow = 3
-global.powers[# pow, 4] = global.texts[# 19, 0] //Speed
-global.powers[# pow, 5] = pr.spd_start / global.level_qtt
-
-var pow = 4
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.assistant_shot_damage_start / (global.level_qtt / 1.3)
-
-var pow = 5
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.explosive_virus_damage_start / global.level_qtt
-
-var pow = 6
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.flesh_bomb_damage_start / global.level_qtt
-
-var pow = 7
-global.powers[# pow, 4] = global.texts[# 17, 0] //Damage
-global.powers[# pow, 5] = pr.gas_damage_start / global.level_qtt
-
-//Timeline
-tl_div = 60
-run_duration_start = 9 * 60
-run_duration = 2 * 60
-timeline_index = tl_run
-timeline_running = true
-timeline_position = 0
-
-//Spawning
-spawn_objects_qtt = 8
-global.spawn_objects = ds_grid_create(spawn_objects_qtt, 2)
-/*
-	Object name
-	Spawn chance
-*/
-
-global.spawn_objects[# 0, 0] = obj_small_spaceship
-global.spawn_objects[# 1, 0] = obj_resistant_spaceship
-global.spawn_objects[# 2, 0] = obj_space_mine
-global.spawn_objects[# 3, 0] = obj_small_asteroid
-global.spawn_objects[# 4, 0] = obj_fast_spaceship
-global.spawn_objects[# 5, 0] = obj_turret
-global.spawn_objects[# 6, 0] = obj_bomb_spaceship
-global.spawn_objects[# 7, 0] = obj_laser_launcher
-
-for (var i = 0; i < spawn_objects_qtt; i ++)
-{
-	global.spawn_objects[# i, 1] = 0
+	global.tutorial[# i, 0] = global.texts[# 27, 0] + i
+	global.tutorial[# i, 1] = 0
 }

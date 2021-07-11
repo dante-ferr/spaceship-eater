@@ -10,6 +10,9 @@ function damage_to_parasite(damage){
 			paras.hp -= damage
 			paras.timer_immune = paras.timer_immune_max
 			
+			global.shake_time = 6
+			global.shake_power = 3.5
+			
 			if (pers_after_attack = false) instance_destroy()
 		}
 	}

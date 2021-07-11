@@ -13,6 +13,9 @@ function damage_to_enemy(damage, enemy_immunity){
 			ds_list_add(enemy.immune_list, self)
 		}
 		
+		global.shake_time = 5
+		global.shake_power = 2.5
+		
 		if (enemy.hp <= 0)
 		{
 			global.crystals += enemy.drop

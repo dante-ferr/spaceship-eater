@@ -8,6 +8,12 @@ auto_angle = false
 hspd = sign(room_width / 2 - x) * random_range(.5, 1.5)
 vspd = sign(room_height / 2 - y) * random_range(.5, 1.5)
 
-angle_spd = random_range(-1, 1)
+angle_spd = random_range(-4, 4)
 
 can_be_eaten = false
+
+pers_after_attack = false
+
+damage = 25
+
+hp = 70
