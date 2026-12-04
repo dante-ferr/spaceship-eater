@@ -17,9 +17,14 @@ The project was last saved with **GameMaker IDE 2023.11.1.129** (`MetaData.IDEVe
 `Spaceship Eater.yyp`, project `resourceVersion` 1.7). Newer IDE versions will offer to
 upgrade the project format; do that on a copy if you want to keep the files untouched. The
 original July 2021 commits were made with **GameMaker Studio 2.3.2.560** (see the git tag
-`original-pre-cv` / commit `f2d760b`).
+`original-pre-cv` / commit `103b782`).
 
 ## About
+
+Made for **NoNeJam 3**, the game jam of the NoNe GameMaker course community (3-13 July
+2021). The jam version is the July 2021 git history (8-11 July 2021); work continued later
+on a local copy, and the finished game was published on GameJolt in March 2025
+(<https://gamejolt.com/games/spaceship_eater/980405>, Windows build, playable there).
 
 A vertical-scrolling pixel-art space shooter in which **you are the villain**. You control a
 parasite creature created in the labs of the alien **Lord Khilor**, whose giant laser is
@@ -88,11 +93,17 @@ Level backgrounds:
 
 | Evidence | Date | What it shows |
 | --- | --- | --- |
-| Git history (`git log`, 9 commits "first commit" -> "Versão 5") | 2021-07-08 to 2021-07-11 | Main development, done in a few days (game-jam pace) |
-| `.yyp` `MetaData.IDEVersion` in commit `f2d760b` | GameMaker Studio 2.3.2.560 | IDE used in 2021 |
+| Git history (`git log`, 9 commits "first commit" -> "Versão 5") | 2021-07-08 to 2021-07-11 | Main development during NoNeJam 3 (3-13 July 2021) |
+| `.yyp` `MetaData.IDEVersion` in commit `103b782` | GameMaker Studio 2.3.2.560 | IDE used in 2021 |
 | Local working copy imported in commit "feat: import newer local working copy" | after July 2021 (directory dates point to Aug 2022; uncommitted until now) | Later work: factory boss, credits room, transitions, balancing |
 | `.yyp` `MetaData.IDEVersion` of the imported copy | GameMaker 2023.11.1.129 | Project re-opened/re-saved with a 2023 IDE |
 | GameJolt page (`site-api/web/discover/games/980405`) | posted/published 2025-03-18, release 0.1.0 with a Windows build | Public release of the finished game |
 
-The GameJolt summary says "Made in September 2021 for a Game Jam"; the git history shows the
-core of the game was built in July 2021.
+### History (pre-AI project)
+
+The jam version was made in July 2021, when Dante was 15 and before high school (he entered
+IFBA Campus Seabra in 2022); he had started programming on 21 November 2018 with a GameMaker
+course. The original July 2021 commits (up to the tag `original-pre-cv`) predate AI coding
+assistants (ChatGPT launched on 30 November 2022). The later local edits imported in
+"feat: import newer local working copy" were last saved with GameMaker 2023.11, so their
+exact dates are not covered by this claim.
