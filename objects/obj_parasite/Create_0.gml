@@ -35,10 +35,12 @@ function set_stats_again() {
 	ini_close()
 }*/
 
+global.min_turret_y = 20
+
 explosive_virus_alpha = .4
 explosive_virus_scale = 1.5
 
-shot_spd = 3
+shot_spd = 4
 
 angle = 0
 collision = true
@@ -51,7 +53,7 @@ global.current_attack = 0
 eat_time_max = 20
 eat_time = eat_time_max
 
-timer_tentacle_attack_max = 70
+timer_tentacle_attack_max = 90
 timer_tentacle_attack = timer_tentacle_attack_max
 
 tentacle_attack = false
@@ -59,7 +61,7 @@ eating_target = false
 tentacle_goal_x = 0
 tentacle_goal_y = 0
 tentacle_spd = 13
-tentacle_return_spd = -7
+tentacle_return_spd = -5
 target_enemy = noone
 
 create_assistant = true
@@ -78,6 +80,8 @@ timer_immune_dis_max = 7
 timer_immune_dis = 0
 
 pers_after_attack = true
+
+create_defeated_explosion = true
 
 var body_pieces_number = 6
 for (var i = 0; i < body_pieces_number; i ++)

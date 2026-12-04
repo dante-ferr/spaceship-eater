@@ -8,27 +8,38 @@ mouse_y > y - half_h && mouse_y < y + half_h
 var clicking_me = mouse_on && mouse_check_button_released(mb_left)
 switch(action)
 {
-	case "start_game":
-		text = global.texts[# 25, 0]
-		
+	case "change_room":
+		txt = global.texts[# text, 0]
 		if (clicking_me = true)
 		{
-			room_goto(rm_run)
+			var transition = instance_create_layer(0, 0, "Transition", obj_transition)
+			transition.dest = dest
 		}
 		
 		break
 	
 	case "reset_progress":
-		text = global.texts[# 26, 0]
+		txt = global.texts[# 26, 0]
 		
 		if (clicking_me = true)
 		{
 			ini_open("savedata.ini")
 			ini_section_delete("powers")
 			ini_section_delete("coins")
+			ini_section_delete("tutorial")
 			ini_close()
 
 			game_restart()
+		}
+		break
+		
+	case "go_to_title":
+		txt = global.texts[# 33, 0]
+		
+		if (clicking_me = true)
+		{
+			var transition = instance_create_layer(0, 0, "Transition", obj_transition)
+			transition.dest = rm_title
 		}
 		break
 }

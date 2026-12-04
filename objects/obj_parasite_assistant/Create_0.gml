@@ -4,7 +4,7 @@
 around_paras_angle = 0
 apa_speed = 1
 
-timer_attack_max = 210
+timer_attack_max = 180
 timer_attack = timer_attack_max
 
 shot_spd = 6

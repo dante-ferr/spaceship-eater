@@ -19,3 +19,9 @@ goal_y = y
 disappear = false
 
 sm = true
+
+if (global.first_dna_box = true) show_tutorial_1 = true
+else show_tutorial_1 = false
+
+xscale = 1
+yscale = 1

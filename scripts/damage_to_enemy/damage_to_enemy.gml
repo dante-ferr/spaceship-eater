@@ -18,8 +18,7 @@ function damage_to_enemy(damage, enemy_immunity){
 		
 		if (enemy.hp <= 0)
 		{
-			global.crystals += enemy.drop
-			global.stars += enemy.drop
+			global.crystals += enemy.value
 			
 			if (global.powers[# 5, 3] = true)
 			{

@@ -3,6 +3,8 @@
 
 action = ""
 text = ""
+txt = ""
+dest = noone
 
 xscale_start = image_xscale
 yscale_start = image_yscale

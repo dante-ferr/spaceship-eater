@@ -2,6 +2,7 @@
 // You can write your code in this editor
 
 event_inherited()
+randomize()
 
 const_pos_amount = random_range(.09, .25/*.18, .3*/)
 start_angle = 0

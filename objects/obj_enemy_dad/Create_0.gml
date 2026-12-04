@@ -13,7 +13,7 @@ following_parasite_vspd = false
 flash_alpha = 0
 flash_color = c_white
 
-drop = 20
+value = 0
 
 being_eaten = false
 

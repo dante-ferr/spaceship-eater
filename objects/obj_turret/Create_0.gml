@@ -13,7 +13,7 @@ if (being_eaten = true)
 
 hp = 150
 
-timer_attack_max = 110
+timer_attack_max = 135
 timer_attack = timer_attack_max
 
-damage_to_kss = 60
+value = 35

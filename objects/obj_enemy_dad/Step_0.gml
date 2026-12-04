@@ -10,12 +10,15 @@ if (following_parasite_vspd = false)
 	y += global.general_vspd
 }
 
-if (x > room_width + 100 || x < -100 || y < -100) instance_destroy()
+if (x > room_width + 100 || x < -100 || y < -100)
+{
+	global.khilor_spaceship_hp -= value
+	instance_destroy()
+}
 
 if (hp <= 0)
 {
 	instance_destroy()
 	
-	global.stars += drop
-	global.crystals += drop
+	global.crystals += value
 }

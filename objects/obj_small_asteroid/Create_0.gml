@@ -17,3 +17,5 @@ pers_after_attack = false
 damage = 25
 
 hp = 70
+
+value = 0

@@ -1,1 +1,0 @@
-global.spawn_objects[# 0, 1] = 1 //Small spaceship

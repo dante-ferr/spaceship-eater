@@ -9,10 +9,10 @@ if (y < -sprite_height * 2)
 }
 
 var add = 8
-var right_c = position_meeting(x + 16 + add, y + add, obj_wall) || (x >= room_width - global.wall_size)
+var right_c = position_meeting(x + global.wall_size + add, y + add, obj_wall) || (x >= room_width - global.wall_size)
 var left_c = position_meeting(x - 1 - add, y + add, obj_wall) || (x <= global.wall_size)
 var top_c = position_meeting(x + add, y - 1 - add, obj_wall)
-var bottom_c = position_meeting(x + add, y + 16 + add, obj_wall)
+var bottom_c = position_meeting(x + add, y + global.wall_size + add, obj_wall)
 
 /*if (y > room_height)
 {*/

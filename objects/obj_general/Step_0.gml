@@ -34,6 +34,8 @@ switch(room)
 		
 				break
 		}
+		//show_debug_message(global.next_tutorial)
+		global.khilor_spaceship_hp = clamp(global.khilor_spaceship_hp, 0, 1000000)
 
 		if (global.current_zone = "Asteroids" || global.current_zone = "Spaceships")
 		{
@@ -137,29 +139,30 @@ switch(room)
 		var dna_prox
 		if (timeline_position < (dna_pos[0] + dna_pos[1]) / 2) dna_prox = timeline_position - dna_pos[0]
 		else dna_prox = abs(timeline_position - dna_pos[1])
-		show_debug_message(dna_prox)
+		//show_debug_message(dna_prox)
 		var current_dna = floor(timeline_position / time_between_dna)
-		if (dna_prox < 8)
+		if (timeline_position > 1 && timeline_position < 520)
 		{
-			spawning = false
-		}
-		else
-		{
-			spawning = true
-		}
-		if (dna_prox < 2 && current_dna = next_dna)
-		{
-			sep_right = 0
-			sep_left = 0
-			sep_top = 0
-			sep_bottom = 0
+			if (dna_prox < 8)
+			{
+				spawning = false
+			}
+			else
+			{
+				spawning = true
+			}
+			if (dna_prox < 3 && current_dna = next_dna)
+			{
+				sep_right = 0
+				sep_left = 0
+				sep_top = 0
+				sep_bottom = 0
 
-			sprite_sep(spr_dna_box)
-			instance_create_layer(room_width / 2, room_height + sep_top, "Dna_box", obj_dna_box)
-			next_dna ++
+				sprite_sep(spr_dna_box)
+				instance_create_layer(room_width / 2, room_height + sep_top, "Dna_box", obj_dna_box)
+				next_dna ++
+			}
 		}
-
-		spawning = false
 
 		//Spawning
 		if (spawning = true)
@@ -173,16 +176,24 @@ switch(room)
 					var spr = object_get_sprite(obj)
 					var spr_sep = sprite_get_width(spr) / 2
 					
+					var cam_w = camera_get_view_width(view_camera[0])
+					var cam_h = camera_get_view_height(view_camera[0])
+					var cam_x = camera_get_view_x(view_camera[0])
+					var cam_y = camera_get_view_y(view_camera[0])
+					
 					//sprite_sep(spr)
 					switch (global.spawn_objects[# i, 2])
 					{
 						case 0:
 							var max_div = 5
 							var spawn_list = ds_list_create()
-							var spawn_y = room_height + spr_sep
-							for (var j = 0; j < (room_width - spr_sep * 2) / max_div; j ++)
+							
+							var spawn_y = cam_y + cam_h + spr_sep
+							var wall_sep = global.wall_max_height * global.wall_size
+							var spawn_sep = wall_sep + spr_sep
+							for (var j = 0; j < (cam_w - spawn_sep * 2) / max_div; j ++)
 							{
-								var spawn_x = j * max_div
+								var spawn_x = cam_x + spawn_sep + j * max_div
 								var x1 = spawn_x - spr_sep
 								var y1 = spawn_y - spr_sep
 								var x2 = spawn_x + spr_sep
@@ -201,14 +212,57 @@ switch(room)
 								var xx = ds_list_find_value(spawn_list, irandom(list_size - 1))
 								instance_create_layer(xx, spawn_y, "Enemies", obj)
 							}
+							ds_list_destroy(spawn_list)
+							
 							break
 						
 						case 1:
-							var spawn_x = [-spr_sep, random_range(-spr_sep, room_width + spr_sep), spr_sep]
-							var spawn_y = [random_range(-spr_sep, room_height + spr_sep), room_height + spr_sep, random_range(-spr_sep, room_height + spr_sep)]
+							var spawn_x = [cam_x - spr_sep, random_range(cam_x - spr_sep, cam_x + cam_w + spr_sep), cam_x + cam_w + spr_sep]
+							var spawn_y = [random_range(cam_h / 2, cam_y + cam_h + spr_sep), cam_y + cam_h + spr_sep, random_range(cam_h / 2, cam_y + cam_h + spr_sep)]
 							var spawn_side = irandom(2)
 							
 							instance_create_layer(spawn_x[spawn_side], spawn_y[spawn_side], "Enemies", obj)
+							
+							break
+						
+						case 2: 
+							var surfaces_x = ds_list_create()
+							var spawn_y = global.wall_creation_y - global.next_grid
+							for (var i = 0; i < 2; i ++)
+							{
+								var side_xscale = !i * 2 - 1
+								var floor_x = room_width * i
+								var xx = floor_x + global.wall_height[i] * global.wall_size * side_xscale
+								if (global.wall_height[i] > 0 &&
+								position_meeting(floor_x + side_xscale, spawn_y + 1, obj_wall_gun) = false &&
+								position_meeting(floor_x + side_xscale, spawn_y + 1, obj_tower_chunk) = false)
+								{
+									ds_list_add(surfaces_x, xx)
+								}
+							}
+
+							var list_size = ds_list_size(surfaces_x)
+							if (list_size > 0)
+							{
+								var irand = irandom_range(0, list_size - 1)
+								var surf_x = ds_list_find_value(surfaces_x, irand)
+								var tower_size = irandom_range(2, 4)
+								var tower_chunk_width = sprite_get_width(spr_tower_chunk)
+								var turret_xscale = sign(room_width / 2 - surf_x)
+	
+								for (var i = 0; i < tower_size; i ++)
+								{
+									var xx = surf_x + (i - 1) * tower_chunk_width * turret_xscale
+		
+									var tower = instance_create_layer(xx, spawn_y, "Enemies", obj_tower_chunk)
+									tower.image_xscale = turret_xscale
+								}
+								
+								var spawn_x = surf_x + tower_chunk_width * (tower_size - 1) * turret_xscale
+								var turret = instance_create_layer(spawn_x, spawn_y, "Enemies", obj)
+								turret.image_xscale = turret_xscale
+							}
+							ds_list_destroy(surfaces_x)
 							break
 					}
 				}

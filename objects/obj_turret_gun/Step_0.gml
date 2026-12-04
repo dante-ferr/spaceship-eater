@@ -20,7 +20,7 @@ var amount = .2
 x = lerp(x, const_x, amount)
 y = lerp(y, const_y, amount)
 
-image_angle += angle_difference(point_direction(x, y, obj_parasite.x, obj_parasite.y), image_angle) * .1
+image_angle += angle_difference(point_direction(x, y, obj_parasite.x, obj_parasite.y), image_angle) * .6
 
 if (turret.timer_attack > 0) turret.timer_attack --
 else if (x > 0 && x < room_width && y > global.attack_stop_y)

@@ -5,6 +5,11 @@ wall_collision = noone
 
 sprite_sep(sprite_index)
 
+var cam_x = camera_get_view_x(view_camera[0])
+var cam_y = camera_get_view_y(view_camera[0])
+var cam_w = camera_get_view_width(view_camera[0])
+var cam_h = camera_get_view_height(view_camera[0])
+
 var speed_div = 10
 if (collision = true)
 {
@@ -12,7 +17,7 @@ if (collision = true)
 	{
 		var wall = instance_place(x + sign(hspd), y, obj_collisor) ||
 		(room_limit_collision = true &&
-		(x + sep_right * sign(hspd) > room_width || x + sign(hspd) * sep_left < 0))
+		(x + sep_right * sign(hspd) > cam_x + cam_w || x + sign(hspd) * sep_left < cam_x))
 		if (wall)
 		{
 			wall_collision = wall
@@ -20,14 +25,14 @@ if (collision = true)
 		}
 		else
 		{
-			x += sign(hspd) / speed_div
+			x += sign(hspd) / speed_div * spd_mult
 		}
 	}
 	repeat(abs(vspd) * speed_div)
 	{
 		var wall = instance_place(x, y + sign(vspd), obj_collisor) ||
 		(room_limit_collision = true &&
-		(y + sep_bottom * sign(vspd) > room_height || y + sep_top * sign(vspd) < 0))
+		(y + sep_bottom * sign(vspd) > cam_y + cam_h || y + sep_top * sign(vspd) < cam_y))
 		if (wall)
 		{
 			wall_collision = wall
@@ -35,7 +40,7 @@ if (collision = true)
 		}
 		else
 		{
-			y += sign(vspd) / speed_div
+			y += sign(vspd) / speed_div * spd_mult
 		}
 	}
 }

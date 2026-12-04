@@ -39,13 +39,24 @@ global.texts[# 23, 0] = "Pressione ESC para continuar o jogo."
 global.texts[# 24, 0] = "Preço: "
 global.texts[# 25, 0] = "Jogar"
 global.texts[# 26, 0] = "Reiniciar Progresso"
-global.texts[# 27, 0] = "Olá, criatura, você tem uma missão muito importante para cumprir. Eu sou o Lorde Khilor, e estou perfurando a Terra com o laser gigante atrás de você. O laser deve chegar ao núcleo da Terra e provocar sua explosão antes que minha nave seja destruída. Todo o meu exército de espaçonaves foi derrotado, então você, a criatura mais poderosa já criada em meus laboratórios, deve proteger a minha nave e destruir a Fábrica de Espaçonaves dos humanos, que está situada entre a minha espaçonave e a Terra. Atente-se à sua saúde, que está representada pela barra vermelha, e à saúde da minha espaçonave, representada pela barra verde. Seu potencial está limitado, pois todas as nossas caixas de DNA se perderam pelo espaço depois que nosso armazém de DNA foi destruído, mas você pode encontrá-las pelo caminho."
-global.texts[# 29, 0] = "Você acabou de ganhar a primeira habilidade que te permite atacar. Pressione o botão direito do mouse para usá-la, e aperte SHIFT ou use o SCROOL para selecionar outra hablidade que poderá ser desbloqueada depois. Para coletar e aprimorar os poderes das próximas caixas de DNA, você vai precisar de ESTRELAS e de CRISTAIS. Mas você pode roubá-los de inimigos derrotados."
-global.texts[# 30, 0] = "Parece que o nosso dispositivo de voltar no tempo funcionou! Ele sempre será ativado quando você morrer ou quando minha nave for destruída. Suas habilidades melhoradas e seus cristais serão mantidos, mas você perderá todas as suas estrelas e você deverá escolher suas habilidades novamente. Lembre-se de que, se o jogo for fechado, essas informações não serão salvas."
+global.texts[# 27, 0] = "Olá, criatura. Eu sou o Lorde Khilor, e estou perfurando a Terra com o laser gigante atrás de você. O laser deve chegar ao núcleo da Terra e provocar sua explosão antes que minha nave seja destruída. Todo o meu exército de espaçonaves foi derrotado, então você, a criatura mais poderosa já criada em meus laboratórios, deve impedir os inimigos de danificarem minha nave e destruir a Fábrica de Espaçonaves dos humanos, que está situada entre a minha espaçonave e a Terra. Atente-se à sua saúde, que está representada pela barra vermelha, e à saúde da minha espaçonave, representada pela barra verde. Seu potencial está limitado, pois todas as nossas caixas de DNA se perderam pelo espaço depois que nosso armazém de DNA foi destruído, mas você pode encontrá-las pelo caminho."
+global.texts[# 28, 0] = "Você acabou de ganhar a primeira habilidade que te permite atacar. Pressione o botão direito do mouse para usá-la, e aperte SHIFT ou use o SCROOL para selecionar outra hablidade que poderá ser desbloqueada depois. Para aprimorar os poderes das próximas caixas de DNA, você vai precisar de CRISTAIS. Mas você pode roubá-los de inimigos derrotados."
+global.texts[# 29, 0] = "Parece que o nosso dispositivo de voltar no tempo funcionou! Ele sempre será ativado quando você morrer ou quando minha nave for destruída. Suas habilidades melhoradas e seus CRISTAIS serão mantidos, mas você deverá escolher suas habilidades novamente. Lembre-se de que, se o jogo for fechado antes do fim de uma partida, o progresso não será salvo. Agora vá logo, e nem pense em me desobedecer."
+global.texts[# 30, 0] = "Eu não havia pensado na possibilidade de você morrer durante a explosão da Terra e voltarmos no tempo depois disso. Mas continue lutando, os humanos merecem sofrer mesmo se isso se repetir infinitamente!"
+global.texts[# 31, 0] = "Pressione ESC para continuar."
+global.texts[# 32, 0] = "Créditos"
+global.texts[# 33, 0] = "Voltar"
+global.texts[# 34, 0] = "Arte visual, programação, roteiro e efeitos sonoros feitos por Dante T. Ferreira"
+global.texts[# 35, 0] = "A trilha sonora foi feita por terceiros:"
 
-global.tutorial_texts_qtt = 3
-global.show_tutorial = false
+global.tutorial_texts_qtt = 4
+global.next_tutorial = noone
+global.showing_tutorial = false
 tutorial_scale = 0
+tutorial_text_part = 0
+
+global.victory = false
+global.first_play = true
 global.tutorial = ds_grid_create(global.tutorial_texts_qtt, 2)
 /*
 	Tutorial text
@@ -54,6 +65,8 @@ global.tutorial = ds_grid_create(global.tutorial_texts_qtt, 2)
 
 for (var i = 0; i < global.tutorial_texts_qtt; i ++)
 {
-	global.tutorial[# i, 0] = global.texts[# 27, 0] + i
-	global.tutorial[# i, 1] = 0
+	global.tutorial[# i, 0] = global.texts[# 27 + i, 0]
+	ini_open("savedata.ini")
+	global.tutorial[# i, 1] = ini_read_real("tutorial", "tutorial_text_" + string(i), false)
+	ini_close()
 }

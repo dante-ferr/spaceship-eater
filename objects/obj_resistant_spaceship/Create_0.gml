@@ -3,11 +3,19 @@
 
 event_inherited()
 
-timer_attack_max = 130
+if (instance_exists(obj_factory))
+{
+	vspd = global.general_vspd_start
+	timer_attack_max = 250
+}
+else
+{
+	timer_attack_max = 130
+}
 timer_attack = timer_attack_max
 
 shot_spd = 3
 
 hp = 200
 
-damage_to_kss = 40
+value = 25

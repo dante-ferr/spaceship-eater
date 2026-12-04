@@ -3,4 +3,4 @@
 
 event_inherited()
 
-damage = 25
+damage = 20

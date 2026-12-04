@@ -7,4 +7,4 @@ l_launcher = noone
 
 pers_after_attack = true
 
-damage = 38
+damage = 25

@@ -5,4 +5,4 @@ event_inherited()
 
 image_angle += angle_spd
 
-if (position_meeting(x, y, obj_parasite)) instance_destroy()
+if (place_meeting(x, y, obj_parasite) || place_meeting(x, y, obj_parasite_body_piece)) instance_destroy()

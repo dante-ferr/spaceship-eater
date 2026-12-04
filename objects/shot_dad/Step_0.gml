@@ -4,7 +4,7 @@
 event_inherited()
 
 sprite_sep(sprite_index)
-if (wall_collision != noone || x < -sep_left && x > room_width + sep_right && y < -sep_top && y > room_height + sep_bottom)
+if (instance_exists(wall_collision) || x < -sep_left && x > room_width + sep_right && y < -sep_top && y > room_height + sep_bottom)
 {
 	instance_destroy()
 }
